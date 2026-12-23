@@ -49,3 +49,45 @@ There is no getPin() because the PIN is secret and other code never
 needs to read it. If balance were public, any code could set it to
 any value, even a negative one, skipping the PIN check, the daily
 limit and the transaction count.
+
+
+## Question 2: Inheritance
+
+### How to run
+```
+cd q2-inheritance
+javac *.java
+java VehicleTest
+```
+
+### Output
+```
+Fare for 20 km: GHS 21.00
+Reg: GT-5678-23 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 48.00
+Reg: AS-4321-22 | Capacity: 45 | Company: STC
+Fare for 20 km: GHS 50.00
+Reg: GW-8765-24 | Capacity: 30 | Company: VIP Jeoun | Wi-Fi: Yes
+Fare for 20 km: GHS 75.00
+```
+
+### Class hierarchy
+```
+Vehicle
+|-- Trotro
+|-- Taxi
+|-- IntercityBus
+    |-- VipBus
+```
+
+### Compiler error
+```
+Taxi.java:29: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() {
+                  ^
+  overridden method is final
+1 error
+```
+getRegistrationNumber() is declared final in Vehicle, so no
+subclass can override it. This stops a subclass from changing
+how the registration number is returned.
