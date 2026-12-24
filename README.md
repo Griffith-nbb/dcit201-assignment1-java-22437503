@@ -124,3 +124,40 @@ and getRole(). Java chooses the method while the program runs.
 Each employee prints the correct role even though the array is
 Employee[] because Java uses the actual type of the object, not
 the type of the array, when calling an overridden method.
+
+
+## Question 4: Abstraction
+
+### How to run
+```
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+### Output
+```
+Email to ama@st.ug.edu.gh: Your results are now available... (GHS 0.00)
+Push to tok_abc12345: Assignment due soon. (GHS 0.00)
+FAILED: invalid recipient 12345
+Total cost: GHS 0.15
+SMS to 0241234567 scheduled for 2027-01-15 09:00
+SMS to 0209876543 scheduled for 2027-01-15 09:00
+Email to ama@st.ug.edu.gh scheduled for 2027-01-15 09:00
+```
+
+### Compiler error
+```
+NotificationTest.java:8: error: Notification is abstract; cannot be instantiated
+        new Notification("0241234567", "Test");
+        ^
+1 error
+```
+Notification is abstract, so Java cannot create an object from
+it. It has abstract methods with no body, which only subclasses
+provide.
+
+Notification is an abstract class because all notifications share
+fields and code, such as recipient, message and send().
+Schedulable is an interface because it only describes an ability
+that some notifications have (SMS and email, but not push).

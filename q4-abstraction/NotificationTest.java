@@ -5,7 +5,7 @@
 public class NotificationTest {
     public static void main(String[] args) {
         NotificationService service = new NotificationService();
-
+        
         service.add(new SmsNotification("0241234567", "Lectures start Monday."));
         service.add(new SmsNotification("0209876543", "Exam timetable update. ".repeat(10)));
         service.add(new EmailNotification("ama@st.ug.edu.gh", "Your results are now available on the portal."));
